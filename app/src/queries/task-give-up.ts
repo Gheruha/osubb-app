@@ -5,7 +5,11 @@ import { supabase } from '../lib/supabase';
 import { keys } from './keys';
 
 export type TaskGiveUpErrorKind =
-  'reason_required' | 'forbidden' | 'missing' | 'conflict' | 'unknown';
+  | 'reason_required'
+  | 'forbidden'
+  | 'missing'
+  | 'conflict'
+  | 'unknown';
 
 const messages: Record<TaskGiveUpErrorKind, string> = {
   reason_required: 'Scrie motivul pentru care renunți la task.',

@@ -61,8 +61,9 @@ describe('Bucharest calendar time', () => {
 
 describe('formatBucharestShort', () => {
   it('prints the short day and the time in Romania, without the year in the same year', async () => {
-    const { formatBucharestShort, formatBucharestShortDay } =
-      await import('./calendar-time');
+    const { formatBucharestShort, formatBucharestShortDay } = await import(
+      './calendar-time'
+    );
     const now = '2026-10-10T09:00:00Z';
     // 20:59 UTC is 23:59 in Bucharest (EEST).
     expect(formatBucharestShort('2026-10-14T20:59:00Z', now)).toBe(

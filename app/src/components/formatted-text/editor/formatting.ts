@@ -46,7 +46,12 @@ export const BLOCK_STYLES: readonly {
 
 /** A control that is on or off for the selection, shown with `aria-pressed`. */
 export type Toggle =
-  'bold' | 'italic' | 'strike' | 'highlight' | 'bulletList' | 'orderedList';
+  | 'bold'
+  | 'italic'
+  | 'strike'
+  | 'highlight'
+  | 'bulletList'
+  | 'orderedList';
 
 export const TOGGLES: Readonly<
   Record<

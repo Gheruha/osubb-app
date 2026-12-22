@@ -112,7 +112,11 @@ export type UninvitedMember = {
  * stop (the limit, or the function's own time budget).
  */
 export type SendStatus =
-  'sent' | 'skipped' | 'failed' | 'rate_limited' | 'not_attempted';
+  | 'sent'
+  | 'skipped'
+  | 'failed'
+  | 'rate_limited'
+  | 'not_attempted';
 
 /** The sender's own ceiling per call (`BATCH_LIMIT`). */
 export const SEND_BATCH_LIMIT = 50;

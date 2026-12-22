@@ -85,7 +85,8 @@ export function safeHttpUrl(value: string | null | undefined): string | null {
 
 /** Where a Text Link goes: a path inside the app, or an address outside it. */
 export type TextLinkTarget =
-  { kind: 'app'; path: string } | { kind: 'external'; href: string };
+  | { kind: 'app'; path: string }
+  | { kind: 'external'; href: string };
 
 /**
  * Where a Text Link of Formatted Text (ruling R60) may send the Member, or

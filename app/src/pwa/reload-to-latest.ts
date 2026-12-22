@@ -32,7 +32,8 @@ function installed(worker: ServiceWorker): Promise<void> {
 export async function reloadToLatestVersion(): Promise<void> {
   const reload = () => window.location.reload();
   const container = navigator.serviceWorker as
-    ServiceWorkerContainer | undefined;
+    | ServiceWorkerContainer
+    | undefined;
   let registration: ServiceWorkerRegistration | undefined;
   const takeOver = (waiting: ServiceWorker | null | undefined) => {
     if (!container || !waiting) return false;

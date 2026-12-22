@@ -218,10 +218,9 @@ function latestSubmission(
 ): TaskPresentation['submission'] {
   const latest = rows
     ?.filter((row) => row.kind === 'submitted')
-    .reduce<NonNullable<typeof rows>[number] | null>(
-      (newest, row) => (!newest || row.id > newest.id ? row : newest),
-      null,
-    );
+    .reduce<
+      NonNullable<typeof rows>[number] | null
+    >((newest, row) => (!newest || row.id > newest.id ? row : newest), null);
   if (!latest) return null;
   const details =
     latest.details &&
@@ -259,10 +258,7 @@ export function toTaskPresentation(
           ?.filter((item) => item.reversed_at === null)
           .reduce<
             NonNullable<TaskPresentationRow['evaluations']>[number] | null
-          >(
-            (latest, item) => (!latest || item.id > latest.id ? item : latest),
-            null,
-          )
+          >((latest, item) => (!latest || item.id > latest.id ? item : latest), null)
       : null;
 
   return {

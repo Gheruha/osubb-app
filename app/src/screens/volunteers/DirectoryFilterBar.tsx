@@ -143,30 +143,36 @@ export function DirectoryFilterBar({
   const roleLabel = (id: string) =>
     roles.find((role) => role.value === id)?.label ?? id;
   const chips: FilterChip[] = [
-    ...filters.groupIds.map((id): FilterChip => ({
-      key: `group-${id}`,
-      label: 'Grup',
-      text: groupLabel(id),
-      onRemove: () =>
-        onChange({
-          ...filters,
-          groupIds: filters.groupIds.filter((item) => item !== id),
-        }),
-    })),
-    ...filters.roleIds.map((id): FilterChip => ({
-      key: `role-${id}`,
-      label: 'Rol',
-      text: roleLabel(id),
-      onRemove: () =>
-        onChange({ ...filters, roleIds: toggle(filters.roleIds, id) }),
-    })),
-    ...filters.statuses.map((status): FilterChip => ({
-      key: `status-${status}`,
-      label: 'Statut',
-      text: statusLabel(status),
-      onRemove: () =>
-        onChange({ ...filters, statuses: toggle(filters.statuses, status) }),
-    })),
+    ...filters.groupIds.map(
+      (id): FilterChip => ({
+        key: `group-${id}`,
+        label: 'Grup',
+        text: groupLabel(id),
+        onRemove: () =>
+          onChange({
+            ...filters,
+            groupIds: filters.groupIds.filter((item) => item !== id),
+          }),
+      }),
+    ),
+    ...filters.roleIds.map(
+      (id): FilterChip => ({
+        key: `role-${id}`,
+        label: 'Rol',
+        text: roleLabel(id),
+        onRemove: () =>
+          onChange({ ...filters, roleIds: toggle(filters.roleIds, id) }),
+      }),
+    ),
+    ...filters.statuses.map(
+      (status): FilterChip => ({
+        key: `status-${status}`,
+        label: 'Statut',
+        text: statusLabel(status),
+        onRemove: () =>
+          onChange({ ...filters, statuses: toggle(filters.statuses, status) }),
+      }),
+    ),
   ];
   // One option is no choice (Rule W): Rol and Statut show from two.
   const showRoles = roles.length > 1 || filters.roleIds.length > 0;

@@ -25,8 +25,9 @@ if (typeof document !== 'undefined') {
 // (#986); tests get the migration's rows without a request. A test that needs
 // the loading or error state mocks the module itself.
 vi.mock('../queries/difficulty-levels', async () => {
-  const { difficultyLevelsFixture } =
-    await import('./difficulty-levels-fixture');
+  const { difficultyLevelsFixture } = await import(
+    './difficulty-levels-fixture'
+  );
   return {
     useDifficultyLevels: () => ({
       data: difficultyLevelsFixture,

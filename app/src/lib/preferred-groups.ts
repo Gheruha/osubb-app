@@ -15,7 +15,10 @@ import { inTreeOrder, type WorkFilterGroup } from './work-filter';
 
 /** Why a Group cannot be unselected (the server's `locked`). */
 export type GroupPreferenceLock =
-  'organization' | 'adunarea_generala' | 'board' | 'position';
+  | 'organization'
+  | 'adunarea_generala'
+  | 'board'
+  | 'position';
 
 /** One row of `my_group_preferences()`. */
 export type GroupPreferenceRow = {

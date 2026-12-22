@@ -307,7 +307,7 @@ export function CompletedTaskForm({
         </div>
         <div className="grid gap-1.5">
           <label htmlFor={`${id}-campaign`} className="text-sm font-medium">
-            Campanie (opțional)
+            Campanie (opțional) yeah
           </label>
           <Select
             id={`${id}-campaign`}

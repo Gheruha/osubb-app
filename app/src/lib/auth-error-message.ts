@@ -5,7 +5,11 @@ type AuthFailureDetails = {
 };
 
 type AuthFailureKind =
-  'expired' | 'invalid' | 'rate-limit' | 'network' | 'unknown';
+  | 'expired'
+  | 'invalid'
+  | 'rate-limit'
+  | 'network'
+  | 'unknown';
 
 const MESSAGES: Record<AuthFailureKind, string> = {
   expired: 'Linkul a expirat sau a fost deja folosit. Cere unul nou.',

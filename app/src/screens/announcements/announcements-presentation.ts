@@ -321,7 +321,8 @@ export function mayManageAnnouncement(
     /** The signed-in Member; null while unknown. */
     memberId: string | null;
     groups:
-      readonly { id: number; group_role: string; status: string }[] | undefined;
+      | readonly { id: number; group_role: string; status: string }[]
+      | undefined;
   },
 ): boolean {
   if (viewer.bcOrModerator) return true;

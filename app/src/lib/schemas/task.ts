@@ -148,10 +148,12 @@ export function taskDraftSchema(options: TaskFormOptions, when: When = {}) {
           issue('campaignId', 'invalid_campaign');
       }
     })
-    .transform((draft): TaskDraft => ({
-      ...draft,
-      kind: draft.kind === 'umbrella' ? 'umbrella' : 'task',
-    }));
+    .transform(
+      (draft): TaskDraft => ({
+        ...draft,
+        kind: draft.kind === 'umbrella' ? 'umbrella' : 'task',
+      }),
+    );
 }
 
 /** The editable fields `update_task` replaces, all of them at once. */

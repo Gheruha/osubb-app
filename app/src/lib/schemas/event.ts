@@ -120,27 +120,29 @@ export function eventSchema(
       )
         issue('campaignId', 'invalid_campaign');
     })
-    .transform((values): EventDraft => ({
-      title: values.title,
-      type: values.type as EventType,
-      groupId: values.groupId ?? 0,
-      ...eventBounds(values),
-      allDay: values.allDay,
-      location: values.location,
-      capacity: values.capacity.trim() ? Number(values.capacity) : null,
-      description: values.description,
-      minLevel: values.minLevel,
-      campaignId: values.campaignId,
-      // #909: only a new Event, and only where the box is offered and enabled.
-      announce:
-        creating &&
-        values.announce &&
-        values.groupId !== null &&
-        mayAnnounceEvent(
-          options,
-          options.groups.find((item) => item.id === values.groupId) ?? null,
-        ),
-    }));
+    .transform(
+      (values): EventDraft => ({
+        title: values.title,
+        type: values.type as EventType,
+        groupId: values.groupId ?? 0,
+        ...eventBounds(values),
+        allDay: values.allDay,
+        location: values.location,
+        capacity: values.capacity.trim() ? Number(values.capacity) : null,
+        description: values.description,
+        minLevel: values.minLevel,
+        campaignId: values.campaignId,
+        // #909: only a new Event, and only where the box is offered and enabled.
+        announce:
+          creating &&
+          values.announce &&
+          values.groupId !== null &&
+          mayAnnounceEvent(
+            options,
+            options.groups.find((item) => item.id === values.groupId) ?? null,
+          ),
+      }),
+    );
 }
 
 /**

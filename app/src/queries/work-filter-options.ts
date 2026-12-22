@@ -158,7 +158,8 @@ export function calendarWorkItems({
 }: {
   events: readonly WorkItem[];
   tasks: readonly (
-    readonly (WorkItem & { deadline: string | null })[] | undefined
+    | readonly (WorkItem & { deadline: string | null })[]
+    | undefined
   )[];
   summarised?: readonly WorkItem[];
 }): WorkItem[] {

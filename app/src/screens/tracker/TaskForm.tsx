@@ -217,7 +217,7 @@ export function TaskForm({
       <div className="grid gap-2" {...form.slot('kind')}>
         <div className="flex items-center justify-between gap-2">
           <span id={`${id}-kind`} className="text-sm font-medium">
-            Ce fel de task?
+            Ce fel de task????
           </span>
           <InfoHint label="Despre felurile de task" id={`${id}-kind-info`}>
             {KINDS_INFO}

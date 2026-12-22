@@ -35,7 +35,7 @@ function readPng(href: string): Png {
   expect(file[28]).toBe(0); // not interlaced
 
   const idat: Buffer[] = [];
-  for (let at = 8; at < file.length;) {
+  for (let at = 8; at < file.length; ) {
     const length = file.readUInt32BE(at);
     const type = file.subarray(at + 4, at + 8).toString('latin1');
     if (type === 'IDAT') idat.push(file.subarray(at + 8, at + 8 + length));

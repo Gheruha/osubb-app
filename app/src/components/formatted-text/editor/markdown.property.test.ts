@@ -134,12 +134,15 @@ function documents(seed: number, count: number, pieces: Pieces) {
         }
       : { type: 'bulletList', content: items };
   };
-  return Array.from({ length: count }, (): JSONContent => ({
-    type: 'doc',
-    content: Array.from({ length: 1 + Math.floor(random() * 3) }, () =>
-      block(0),
-    ),
-  }));
+  return Array.from(
+    { length: count },
+    (): JSONContent => ({
+      type: 'doc',
+      content: Array.from({ length: 1 + Math.floor(random() * 3) }, () =>
+        block(0),
+      ),
+    }),
+  );
 }
 
 /** The document without marks, adjacent texts joined. */

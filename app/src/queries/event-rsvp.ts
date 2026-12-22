@@ -37,7 +37,10 @@ export type SetEventRsvpInput = {
 };
 
 export type EventRsvpErrorKind =
-  'invalid-status' | 'event-unavailable' | 'forbidden' | 'unknown';
+  | 'invalid-status'
+  | 'event-unavailable'
+  | 'forbidden'
+  | 'unknown';
 
 const ERROR_MESSAGES: Record<EventRsvpErrorKind, string> = {
   'invalid-status': 'Răspunsul ales nu este valid.',

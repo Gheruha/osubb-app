@@ -638,8 +638,9 @@ describe('FormattedTextField while its chunk loads', () => {
     vi.doMock('./editor/FormattedTextEditor', () => {
       throw new Error('Failed to fetch dynamically imported module');
     });
-    const { FormattedTextField: Offline } =
-      await import('./FormattedTextField');
+    const { FormattedTextField: Offline } = await import(
+      './FormattedTextField'
+    );
     const onSubmit = vi.fn();
     render(<Form Field={Offline} onSubmit={onSubmit} />);
 

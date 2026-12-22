@@ -16,7 +16,8 @@ const UNKNOWN_ISSUE = 'Verifică valoarea acestui câmp.';
 
 type Issue = { path: readonly PropertyKey[]; message: string };
 type SchemaResult =
-  { success: true } | { success: false; error: { issues: readonly Issue[] } };
+  | { success: true }
+  | { success: false; error: { issues: readonly Issue[] } };
 
 /** The dotted field name of a zod path: `['link', 'url']` is `link.url`. */
 export function issueField(issue: Issue): string | undefined {

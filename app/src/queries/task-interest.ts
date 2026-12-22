@@ -14,7 +14,11 @@ import { keys } from './keys';
  */
 export type TaskInterestResult = { position: number };
 export type TaskInterestErrorKind =
-  'forbidden' | 'level' | 'conflict' | 'invalid' | 'unknown';
+  | 'forbidden'
+  | 'level'
+  | 'conflict'
+  | 'invalid'
+  | 'unknown';
 const messages: Record<TaskInterestErrorKind, string> = {
   forbidden: 'Nu mai poți participa la acest task.',
   // R57: the Task's Cine îl vede is above the Member's Role.

@@ -31,9 +31,11 @@ const auth = vi.hoisted(() => {
       listener = cb;
       return { data: { subscription: { unsubscribe: vi.fn() } } };
     }),
-    signOut: vi.fn(async (): Promise<{ error: Error | null }> => ({
-      error: null,
-    })),
+    signOut: vi.fn(
+      async (): Promise<{ error: Error | null }> => ({
+        error: null,
+      }),
+    ),
     refreshSession: vi.fn(
       async (): Promise<{ data: { session: null }; error: Error | null }> => ({
         data: { session: null },

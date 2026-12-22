@@ -149,7 +149,8 @@ function LocationProbe() {
 /** The tab inside the Administrare layout, whose header carries its action. */
 function show(
   entry:
-    string | { pathname: string; state: unknown } = '/administrare/grupuri',
+    | string
+    | { pathname: string; state: unknown } = '/administrare/grupuri',
 ) {
   const client = new QueryClient();
   return render(
